@@ -18,6 +18,8 @@ table, marked "no", and the next step builds on the last one that did.
 | # | change | why I expected it to help | config | fold 0 | fold 1 | fold 2 | fold 3 | out-of-fold | kept? |
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | the reference, your own run (about 0.194) | | `configs/reference.yaml` | | | | | | yes |
+| 0.1 | learning rate set to 1.0e-3| Prevents the model from taking excessively large optimization steps, allowing it to find a better minimum.| `configs/lr1.0e-3.yaml`| 0.1805| 0.1917| 0.2329| 0.1782| 0.1986| no|
+| 0.2 | learning rate 12 -> 16| The model gets more opportunities to learn patterns and relationships in the training data| `configs/epoch16.yaml`| 0.1703| 0.1823| 0.2282| 0.1740| 0.1922| no|
 | 1 | | | | | | | | | |
 | 2 | | | | | | | | | |
 | 3 | | | | | | | | | |
