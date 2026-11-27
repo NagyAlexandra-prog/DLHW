@@ -7,7 +7,7 @@ data:
   raw: data/raw                  # train.csv, train/, test/, sample_submission.csv
   work: data/work/reference      # resized copies, written by prepare.py (the same as the reference's)
   cache_size: 1024               # long side of the resized copies
-  image_size: 512                # lab 6: 512 px (the reference: 768)
+  image_size: 768                # lab 6: 512 px (the reference: 768)
 
 split:
   column: group_strict           # never split at random: see the README
