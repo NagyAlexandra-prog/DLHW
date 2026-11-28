@@ -19,11 +19,11 @@ table, marked "no", and the next step builds on the last one that did.
 |---|---|---|---|---|---|---|---|---|---|
 | 0 | the reference, your own run (about 0.194) | | `configs/reference.yaml` | | | | | | yes |
 | 0.1 | learning rate set to 1.0e-3| Prevents the model from taking excessively large optimization steps, allowing it to find a better minimum.| `configs/lr1.0e-3.yaml`| 0.1805| 0.1917| 0.2329| 0.1782| 0.1986| no|
-| 0.2 | learning rate 12 -> 16| The model gets more opportunities to learn patterns and relationships in the training data| `configs/epoch16.yaml`| 0.1703| 0.1823| 0.2282| 0.1740| 0.1922| no|
-| 1 | | | | | | | | | |
-| 2 | | | | | | | | | |
+| 0.2 | epochs 12 -> 16| The model gets more opportunities to learn patterns and relationships in the training data| `configs/epoch16.yaml`| 0.1703| 0.1823| 0.2282| 0.1740| 0.1922| no|
+| 1 | Changing to the resnet 18 of lab 6 WITH IMGA SIZE 768 | Larger image keeps the fine blur that shrinking would average away |  `configs/resnet18.yaml`| 0.1295 | 0.1267 | 0.1606 | 0.1283 | 0.1385 | yes |
+| 2 |backbone learning rate 1.0  ->  0.3 | Adapts its pretrained knowledge instead of destroying it | `configs/resnet18bonelr03.yaml` | 0.1316 | 0.1333 | 0.1412 | 0.1239 | 0.1325 | yes |
+| 2.1 | backbone learning rate 0.3  ->  0.1 | Adapts its pretrained knowledge instead of destroying it | `configs/resnet18bonelr01.yaml` | 0.1397 | 0.1434 | 0.1489 | 0.1229 | 0.1382 | no |
 | 3 | | | | | | | | | |
-| 4 | | | | | | | | | |
 
 **Selected submission:** step __, `submissions/<file>.csv`, public RMSE ____,
 checkpoint `<path or link>`.
