@@ -23,7 +23,8 @@ table, marked "no", and the next step builds on the last one that did.
 | 1 | Changing to the resnet 18 of lab 6 WITH IMGA SIZE 768 | Larger image keeps the fine blur that shrinking would average away |  `configs/resnet18.yaml`| 0.1295 | 0.1267 | 0.1606 | 0.1283 | 0.1385 | yes |
 | 2 |backbone learning rate 1.0  ->  0.3 | Adapts its pretrained knowledge instead of destroying it | `configs/resnet18bonelr03.yaml` | 0.1316 | 0.1333 | 0.1412 | 0.1239 | 0.1325 | yes |
 | 2.1 | backbone learning rate 0.3  ->  0.1 | Adapts its pretrained knowledge instead of destroying it | `configs/resnet18bonelr01.yaml` | 0.1397 | 0.1434 | 0.1489 | 0.1229 | 0.1382 | no |
-| 2.2 | adropout 0.0 -> 0.3 | | `configs/resnet18dropout03.yaml` | 0.1376 | 0.1314 | 0.1380 | 0.1290 | 0.1339 | no |
+| 2.2 | dropout 0.0 -> 0.3 | Prevent overfitting | `configs/resnet18dropout03.yaml` | 0.1376 | 0.1314 | 0.1380 | 0.1290 | 0.1339 | no |
+| 3 | backbone ResNet-18 → ConvNeXt-Tiny (float16 for T4 GPU) | it is a stronger pretrained network | `configs/convnext_tiny_bonelr03.yaml` | 0.1242 | 0.1169 | 0.1194 | 0.1076 | 0.1164 | yes |
 
 **Selected submission:** step __, `submissions/<file>.csv`, public RMSE ____,
 checkpoint `<path or link>`.
