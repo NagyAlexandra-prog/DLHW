@@ -87,6 +87,12 @@ def split_backbone(arch: str, pretrained: bool) -> tuple[nn.Module, nn.Module, i
         # TODO 2: final residual stage and its output width
         return trunk, net.layer4, net.fc.in_features
 
+    if arch.startswith("convnext"):
+        # features = [stem, stage1, down, stage2, down, stage3, down, stage4]:
+        # trunk = everything up to stage 3, tail = last downsampling + stage 4.
+        # ConvNeXt's own classifier is replaced by the mean + max head.
+        return net.features[:6], net.features[6:], net.classifier[-1].in_features
+
     raise ValueError(f"unknown backbone {arch!r}")
 
 

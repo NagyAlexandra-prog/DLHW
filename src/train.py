@@ -40,7 +40,7 @@ import torch
 from torch.utils.data import DataLoader
 
 from src import tracking
-from src.config import autocast, device, load_config, seed_everything
+from src.config import amp_dtype, autocast, device, load_config, seed_everything
 from src.data import TARGET, Photos, assign_folds, cache_path, train_table, worker_init
 from src.evaluate import predict, rmse
 from src.loss import loss_fn
@@ -137,6 +137,9 @@ def main() -> None:
                             lr=t["lr"])
     total = t["epochs"] * len(train_dl)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: lr_at(s, total, t["warmup"]))
+    # float16 (T4) needs loss scaling, or small gradients round to zero; with bfloat16
+    # or on the CPU the scaler is off and every call below is a plain pass-through.
+    scaler = torch.amp.GradScaler("cuda", enabled=t["amp"] and amp_dtype(dev) == torch.float16)
 
     log = []
     for epoch in range(1, t["epochs"] + 1):
@@ -152,11 +155,13 @@ def main() -> None:
             # stays in [0, 1] like the label, the loss is the square of the metric.
             loss = loss_fn(logit, y)
             opt.zero_grad(set_to_none=True)
-            loss.backward()
+            scaler.scale(loss).backward()
+            scaler.unscale_(opt)            # clip the real gradients, not the scaled ones
             # Clipping the gradient norm at 1 stops a single bad batch from
             # making a huge step; in a normal step it does nothing.
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            opt.step()
+            scaler.step(opt)                # skips the step if a gradient overflowed
+            scaler.update()
             sched.step()
             losses.append(loss.item())
         # train_rmse is measured on augmented photographs while the weights were

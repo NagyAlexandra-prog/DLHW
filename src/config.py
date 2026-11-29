@@ -27,7 +27,15 @@ def device() -> torch.device:
     return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
+def amp_dtype(dev: torch.device):
+    """The mixed-precision format for this device: bfloat16 on GPUs that really have it
+    (compute capability 8+: A100, L4), float16 on older ones (T4), none on the CPU."""
+    if dev.type != "cuda":
+        return None
+    return torch.bfloat16 if torch.cuda.get_device_capability(dev)[0] >= 8 else torch.float16
+
+
 def autocast(dev: torch.device, enabled: bool = True):
-    """bfloat16 on a GPU that has it (Ampere and later); full precision everywhere else."""
-    on = enabled and dev.type == "cuda" and torch.cuda.is_bf16_supported()
-    return torch.autocast(dev.type, dtype=torch.bfloat16, enabled=on)
+    """Mixed precision in the format amp_dtype picks; full precision when disabled or on the CPU."""
+    dtype = amp_dtype(dev) if enabled else None
+    return torch.autocast(dev.type, dtype=dtype or torch.bfloat16, enabled=dtype is not None)
