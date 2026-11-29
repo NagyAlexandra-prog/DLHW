@@ -21,10 +21,13 @@ table, marked "no", and the next step builds on the last one that did.
 | 0.1 | learning rate set to 1.0e-3| Prevents the model from taking excessively large optimization steps, allowing it to find a better minimum.| `configs/lr1.0e-3.yaml`| 0.1805| 0.1917| 0.2329| 0.1782| 0.1986| no|
 | 0.2 | epochs 12 -> 16| The model gets more opportunities to learn patterns and relationships in the training data| `configs/epoch16.yaml`| 0.1703| 0.1823| 0.2282| 0.1740| 0.1922| no|
 | 1 | Changing to the resnet 18 of lab 6 WITH IMGA SIZE 768 | Larger image keeps the fine blur that shrinking would average away |  `configs/resnet18.yaml`| 0.1295 | 0.1267 | 0.1606 | 0.1283 | 0.1385 | yes |
-| 2 |backbone learning rate 1.0  ->  0.3 | Adapts its pretrained knowledge instead of destroying it | `configs/resnet18bonelr03.yaml` | 0.1316 | 0.1333 | 0.1412 | 0.1239 | 0.1325 | yes |
+| 2 | backbone learning rate 1.0  ->  0.3 | Adapts its pretrained knowledge instead of destroying it | `configs/resnet18bonelr03.yaml` | 0.1316 | 0.1333 | 0.1412 | 0.1239 | 0.1325 | yes |
 | 2.1 | backbone learning rate 0.3  ->  0.1 | Adapts its pretrained knowledge instead of destroying it | `configs/resnet18bonelr01.yaml` | 0.1397 | 0.1434 | 0.1489 | 0.1229 | 0.1382 | no |
 | 2.2 | dropout 0.0 -> 0.3 | Prevent overfitting | `configs/resnet18dropout03.yaml` | 0.1376 | 0.1314 | 0.1380 | 0.1290 | 0.1339 | no |
 | 3 | backbone ResNet-18 → ConvNeXt-Tiny (float16 for T4 GPU) | it is a stronger pretrained network | `configs/convnext_tiny_bonelr03.yaml` | 0.1242 | 0.1169 | 0.1194 | 0.1076 | 0.1164 | yes |
+| 3.1 |  weight_decay: 0.01 -> 0.05   | Stronger decay keeps the weights small
+  and should reduce overfitting | `configs/convnext_tiny_wd005.yaml` | 0.1337 | 0.1177 | 0.1262 | 0.1073 | 0.1208 | no |
+| 3.2 |  backbone learning rate 0.3  ->  0.5   | 0.3 was tuned for ResNet-18, this is a different network | `configs/convnext_tiny_bonelr05.yaml` | 0.1290 | 0.1177 | 0.1176 | 0.1075 | 0.1171 | no |
 
 **Selected submission:** step __, `submissions/<file>.csv`, public RMSE ____,
 checkpoint `<path or link>`.
