@@ -28,6 +28,7 @@ table, marked "no", and the next step builds on the last one that did.
 | 3.1 |  weight_decay: 0.01 -> 0.05   | Stronger decay keeps the weights small
   and should reduce overfitting | `configs/convnext_tiny_wd005.yaml` | 0.1337 | 0.1177 | 0.1262 | 0.1073 | 0.1208 | no |
 | 3.2 |  backbone learning rate 0.3  ->  0.5   | 0.3 was tuned for ResNet-18, this is a different network | `configs/convnext_tiny_bonelr05.yaml` | 0.1290 | 0.1177 | 0.1176 | 0.1075 | 0.1171 | no |
+| 4 | convnext_tiny -> convnext_small | It can learn fine patterns | `convnext_small_bonelr03.yaml` | 0.1204 | 0.1135 | 0.1116 | 0.1088 | 0.1130 | yes |
 
 **Selected submission:** step __, `submissions/<file>.csv`, public RMSE ____,
 checkpoint `<path or link>`.
