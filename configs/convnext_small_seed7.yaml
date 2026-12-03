@@ -1,0 +1,33 @@
+# ConvNeXt-Small, seed 7 (for ensemble with seeds 42 and 123).
+
+seed: 7
+
+data:
+  raw: data/raw
+  work: data/work/reference
+  cache_size: 1024
+  image_size: 768
+
+split:
+  column: group_strict
+  n_folds: 4
+
+model:
+  name: convnext_small
+  pretrained: true
+  freeze: none
+  dropout: 0.0
+
+train:
+  epochs: 12
+  batch_size: 16
+  lr: 3.0e-4
+  backbone_lr: 0.3
+  weight_decay: 0.01
+  warmup: 0.1
+  max_shift: 16
+  amp: true
+  num_workers: 4
+
+wandb:
+  project: snap-or-retake
