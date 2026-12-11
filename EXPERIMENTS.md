@@ -31,5 +31,8 @@ table, marked "no", and the next step builds on the last one that did.
 | 5 | 3 seeds ensemble: 42, 123, 7 | Combining their predictions can cancel out some of those mistakes | `configs/convnext_small_bonelr03.yaml`, `configs/convnext_small_seed123.yaml`, `configs/convnext_small_seed7.yaml` | 0.1204, 0.1224, 0.1216 | 0.1135, 0.1133, 0.1131 | 0.1116, 0.1142, 0.1076 | 0.1088, 0.1085, 0.1078 | 0.1099 | yes |
 | 6 | Add musiQ to ensemble |  Combining different models can cancel out some of those mistakes | `configs/convnext_small_bonelr03.yaml`, `configs/convnext_small_seed123.yaml`, `configs/convnext_small_seed7.yaml`, `configs/musiq.yaml` | 0.1204, 0.1224, 0.1216, 0.1274 | 0.1135, 0.1133, 0.1131, 0.1283 | 0.1116, 0.1142, 0.1076, 0.1178 | 0.1088, 0.1085, 0.1078, 0.1127 | 0.1073 | yes |
 
-**Selected submission:** step __, `submissions/<file>.csv`, public RMSE ____,
-checkpoint `<path or link>`.
+**Selected submission:** step 6, `submissions/ensemble_3seedsMUSIQ.csv`, public RMSE 0.12270,
+checkpoint `https://drive.google.com/file/d/1OjooB9xI4rLyWkl-TVcAlEwWTXHFMIgx/view?usp=sharing`,  SHA-256: b475965376c29599438b6a23815e5e2530ff70ab31148cf1c77b199a77b58673 (621,1 MB)
+
+**Selected submission 2:** step 5, `submissions/ensemble_3seeds.csv`, public RMSE 0.12864,
+checkpoint `https://drive.google.com/file/d/1OjooB9xI4rLyWkl-TVcAlEwWTXHFMIgx/view?usp=sharing`,  SHA-256: b475965376c29599438b6a23815e5e2530ff70ab31148cf1c77b199a77b58673 (621,1 MB)
