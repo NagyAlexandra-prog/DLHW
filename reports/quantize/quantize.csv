@@ -1,0 +1,4 @@
+variant,size_MB,ms_per_photo,rmse_vs_label,rmse_vs_fp32,retake_flips
+fp32,197.9,1758,0.1204,0.0,0
+bf16,99.0,3939,0.1205,0.0017,0
+int8-linear,56.6,1129,0.1199,0.0062,1

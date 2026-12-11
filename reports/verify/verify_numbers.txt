@@ -1,0 +1,114 @@
+
+=== data
+train rows 1841, eval_ok 1794 (excluded 47)
+pages 60, layouts 30, photographers 40, group_strict units 6
+mean usability: all rows 0.7483, eval_ok 0.7542
+constant prediction (mean) RMSE on eval_ok: 0.2303
+usability == 1 - cer, max abs diff 1.11e-16
+photographs per family (eval_ok): {'table': 549, 'receipt': 393, 'twocol': 326, 'prose': 285, 'sparse': 241}
+
+=== single models: out-of-fold RMSE (4 folds pooled, eval_ok) and per fold
+convnext_small_bonelr03      oof 0.1130  folds [0.1204, 0.1135, 0.1116, 0.1088]  n=1794
+convnext_small_seed123       oof 0.1141  folds [0.1224, 0.1133, 0.1142, 0.1085]  n=1794
+convnext_small_seed7         oof 0.1118  folds [0.1216, 0.1131, 0.1076, 0.1078]  n=1794
+musiq                        oof 0.1203  folds [0.1274, 0.1283, 0.1178, 0.1127]  n=1794
+epoch16                      oof 0.1922  folds [0.1703, 0.1823, 0.2282, 0.174]  n=1794
+lr1e-3                       oof 0.1986  folds [0.1805, 0.1917, 0.2329, 0.1782]  n=1794
+
+=== ensembles
+3 seeds  0.1099
+3 seeds + MUSIQ  0.1073  per fold [0.1129, 0.1112, 0.1049, 0.1032]
+seed spread (3 ConvNeXt-S OOF): [0.113, 0.1141, 0.1118]
+correlation of errors (prediction - label):
+                         convnext_small_bonelr03  convnext_small_seed123  convnext_small_seed7  musiq
+convnext_small_bonelr03                    1.000                   0.911                 0.919  0.766
+convnext_small_seed123                     0.911                   1.000                 0.923  0.760
+convnext_small_seed7                       0.919                   0.923                 1.000  0.772
+musiq                                      0.766                   0.760                 0.772  1.000
+
+=== folds: do units share a fold?
+page_id: 60 units, 0 appear in more than one fold
+layout_id: 30 units, 0 appear in more than one fold
+group_strict: 6 units, 0 appear in more than one fold
+photographer: 39 units, 0 appear in more than one fold
+fold sizes (eval_ok): {0: 380, 1: 326, 2: 526, 3: 562}
+
+=== error concentration (ensemble)
+worst 1% (18 photographs): 19.4% of the squared error
+worst 5% (90 photographs): 42.1% of the squared error
+worst 10% (180 photographs): 57.3% of the squared error
+worst 20% (359 photographs): 75.5% of the squared error
+RMSE without the worst 1% (18 photographs): 0.0968
+
+=== error by slice (ensemble)
+-- family
+           n    rmse    bias
+family                      
+prose    285  0.0925 -0.0118
+receipt  393  0.0985  0.0160
+sparse   241  0.1180 -0.0059
+table    549  0.1209  0.0194
+twocol   326  0.0963  0.0129
+-- lang
+        n    rmse    bias
+lang                     
+en    881  0.0971 -0.0001
+hu    913  0.1163  0.0180
+-- size_pt
+           n    rmse    bias
+size_pt                     
+7.0       56  0.1754  0.0976
+7.5      332  0.1241  0.0028
+8.0      302  0.0983  0.0074
+8.5      197  0.1027  0.0212
+9.0      317  0.0955  0.0203
+9.5      177  0.0890 -0.0041
+10.0     110  0.0955  0.0075
+11.0      94  0.0836 -0.0090
+11.5      56  0.1342  0.0102
+12.0      55  0.1385  0.0044
+13.0      98  0.0904 -0.0302
+-- font
+            n    rmse    bias
+font                         
+DVMono    189  0.0757 -0.0066
+DVSans    163  0.1197  0.0055
+DVSansC   187  0.1349  0.0163
+DVSerif    56  0.1342  0.0102
+DVSerifC  226  0.0890  0.0052
+LBMono    204  0.1157  0.0369
+LBSans    391  0.1053 -0.0026
+LBSerif   378  0.1024  0.0143
+-- worst 5 layouts
+            n  size_pt  n_sizes   rmse   bias
+layout_id                                    
+22         56      7.0        1  0.175  0.098
+16         71      7.5        1  0.173  0.081
+11         67      7.5        1  0.147  0.035
+0          55     12.0        1  0.138  0.004
+24         42      8.5        1  0.135  0.066
+every layout has exactly one font size: True
+layouts per font size: {7.0: 1, 7.5: 5, 8.0: 5, 8.5: 3, 9.0: 5, 9.5: 3, 10.0: 2, 11.0: 2, 11.5: 1, 12.0: 1, 13.0: 2}
+
+=== retake decision (true retake: usability < 0.6)
+true retake: 418 of 1794 (23.3%)
+in-sample best F1: t=0.595  P/R/F1/retake-rate = 0.900/0.730/0.806/0.189
+recall >= 0.9:     t=0.730  P/R/F1/retake-rate = 0.653/0.904/0.758/0.323
+threshold chosen on half of the folds, measured on the other half:
+  chosen on [0, 1]: t=0.610 -> measured on [2, 3]: P/R/F1 = 0.856/0.746/0.797
+  chosen on [2, 3]: t=0.635 -> measured on [0, 1]: P/R/F1 = 0.813/0.784/0.798
+  leave fold 0 out: t=0.630, F1 on fold 0 = 0.789
+  leave fold 1 out: t=0.640, F1 on fold 1 = 0.798
+  leave fold 2 out: t=0.660, F1 on fold 2 = 0.797
+  leave fold 3 out: t=0.595, F1 on fold 3 = 0.763
+  pooled leave-one-fold-out: P 0.805  R 0.770  F1 0.787
+
+=== uncertainty = std of the 4 models
+Spearman(std, |error|) = 0.305; std median 0.0292, 80th percentile 0.0492
+RMSE by std quintile: [0.0647, 0.0943, 0.1193, 0.1132, 0.1321]
+the three photographs of the explain figures:
+             usability    ens    std
+image_id                            
+ph_2a4c843d      0.000  0.845  0.027
+ph_9a4cc1c1      0.295  0.799  0.113
+ph_200399e2      0.092  0.680  0.031
