@@ -25,8 +25,7 @@ table, marked "no", and the next step builds on the last one that did.
 | 2.1 | backbone learning rate 0.3  ->  0.1 | Adapts its pretrained knowledge instead of destroying it | `configs/resnet18bonelr01.yaml` | 0.1397 | 0.1434 | 0.1489 | 0.1229 | 0.1382 | no |
 | 2.2 | dropout 0.0 -> 0.3 | Prevent overfitting | `configs/resnet18dropout03.yaml` | 0.1376 | 0.1314 | 0.1380 | 0.1290 | 0.1339 | no |
 | 3 | backbone ResNet-18 → ConvNeXt-Tiny (float16 for T4 GPU) | it is a stronger pretrained network | `configs/convnext_tiny_bonelr03.yaml` | 0.1242 | 0.1169 | 0.1194 | 0.1076 | 0.1164 | yes |
-| 3.1 |  weight_decay: 0.01 -> 0.05   | Stronger decay keeps the weights small
-  and should reduce overfitting | `configs/convnext_tiny_wd005.yaml` | 0.1337 | 0.1177 | 0.1262 | 0.1073 | 0.1208 | no |
+| 3.1 |  weight_decay: 0.01 -> 0.05   | Stronger decay keeps the weights small and should reduce overfitting | `configs/convnext_tiny_wd005.yaml` | 0.1337 | 0.1177 | 0.1262 | 0.1073 | 0.1208 | no |
 | 3.2 |  backbone learning rate 0.3  ->  0.5   | 0.3 was tuned for ResNet-18, this is a different network | `configs/convnext_tiny_bonelr05.yaml` | 0.1290 | 0.1177 | 0.1176 | 0.1075 | 0.1171 | no |
 | 4 | convnext_tiny -> convnext_small | It can learn fineer patterns | `configs/convnext_small_bonelr03.yaml` | 0.1204 | 0.1135 | 0.1116 | 0.1088 | 0.1130 | yes |
 | 5 | 3 seeds ensemble: 42, 123, 7 | Combining their predictions can cancel out some of those mistakes | `configs/convnext_small_bonelr03.yaml`, `configs/convnext_small_seed123.yaml`, `configs/convnext_small_seed7.yaml` | 0.1204, 0.1224, 0.1216 | 0.1135, 0.1133, 0.1131 | 0.1116, 0.1142, 0.1076 | 0.1088, 0.1085, 0.1078 | 0.1099 | yes |
